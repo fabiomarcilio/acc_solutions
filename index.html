@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.C&C Solutions - Assistência Técnica em Informática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- ===================== SÍMBOLO DO LOGOTIPO PRINCIPAL — FUNDO TRANSPARENTE ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="acc-logo" viewBox="0 0 900 400">
+      <!-- SEM fundo (transparente) -->
+      <!-- Círculo azul com duas tonalidades -->
+      <circle cx="175" cy="200" r="150" fill="#3e6cb0"/>
+      <path d="M 25 200 A 150 150 0 0 1 325 200 Z" fill="#5b94c9"/>
+      <path d="M 40 145 Q 90 60 190 55 Q 280 55 315 140 Q 320 175 300 200 L 60 200 Q 30 175 40 145 Z" fill="#5b94c9" opacity="0.85"/>
+      <!-- Circuitos brancos -->
+      <g stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 92 168 L 205 168 L 235 198 L 322 198"/>
+        <path d="M 122 200 L 215 200 L 245 230 L 322 230"/>
+        <path d="M 152 232 L 225 232 L 255 262 L 318 262"/>
+      </g>
+      <circle cx="92" cy="168" r="14" fill="#ffffff"/>
+      <circle cx="122" cy="200" r="14" fill="#ffffff"/>
+      <circle cx="152" cy="232" r="14" fill="#ffffff"/>
+      <!-- Texto A.C&C (branco) -->
+      <text x="368" y="272" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" fill="#ececec" letter-spacing="2">A.C</text>
+      <text x="640" y="292" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="92" fill="#ececec">&amp;</text>
+      <text x="706" y="272" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" fill="#ececec">C</text>
+      <!-- solutions (espaçado, cinza claro) -->
+      <text x="372" y="345" font-family="Arial, sans-serif" font-weight="500" font-size="38" fill="#d6d6d6" letter-spacing="24">solutions</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== PRELOADER ===================== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-grid"></div>
+  <canvas id="preloader-canvas"></canvas>
+  <div class="preloader-vignette"></div>
+  <div class="scan-line"></div>
+
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- Mosaico de logos das marcas -->
+  <div class="mosaic" id="mosaic"></div>
+
+  <!-- Logo principal revelado (MAIOR, TRANSPARENTE, sem alterações) -->
+  <div class="main-logo-stage" id="mainLogoStage">
+    <div class="orbit-ring orbit-ring-1"><div class="orbit-dot"></div></div>
+    <div class="orbit-ring orbit-ring-2"><div class="orbit-dot"></div></div>
+    <div class="reveal-flash"></div>
+    <div class="main-logo-3d">
+      <svg class="logo-behind" aria-hidden="true"><use href="#acc-logo"/></svg>
+      <svg class="logo-use" role="img" aria-label="A.C&C Solutions"><use href="#acc-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text">
+      <span id="statusMsg">INICIALIZANDO SISTEMA</span>
+      <span class="progress-percent" id="progressPercent">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SITE ===================== -->
+<canvas id="circuit-bg"></canvas>
+
+<a href="https://wa.me/5512991323749?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20da%20A.C%26C%20Solutions." target="_blank" class="whatsapp-float" title="Fale conosco pelo WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg role="img" aria-label="A.C&C Solutions"><use href="#acc-logo"/></svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Início</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#marcas">Marcas</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Orçamento</a>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu()">Início</a><a href="#servicos" onclick="toggleMenu()">Serviços</a><a href="#marcas" onclick="toggleMenu()">Marcas</a><a href="#sobre" onclick="toggleMenu()">Sobre</a><a href="#contato" onclick="toggleMenu()">Contato</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg-logo"><svg aria-hidden="true"><use href="#acc-logo"/></svg></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> ASSISTÊNCIA TÉCNICA ESPECIALIZADA</div>
+    <h1>Soluções em <span class="highlight">Tecnologia</span> para o seu Negócio</h1>
+    <p>Reparo, manutenção e suporte técnico especializado em informática. Atendemos todas as marcas com agilidade, qualidade e garantia.</p>
+    <div class="hero-buttons">
+      <a href="#contato" class="btn-primary">Solicitar Orçamento</a>
+      <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="5000">0</div><div class="stat-label">Clientes Atendidos</div></div>
+      <div class="stat"><div class="stat-num" data-count="12">0</div><div class="stat-label">Anos de Experiência</div></div>
+      <div class="stat"><div class="stat-num" data-count="98">0</div><div class="stat-label">% Satisfação</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="section-header reveal"><div class="section-tag">// O QUE FAZEMOS</div><h2 class="section-title">Nossos <span class="highlight">Serviços</span></h2><div class="section-line"></div></div>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-num">01</div><div class="service-icon">💻</div><h3>Reparo de Notebooks</h3><p>Diagnóstico e reparo completo de notebooks de todas as marcas. Troca de tela, teclado, bateria, placa-mãe e muito mais.</p></div>
+    <div class="service-card reveal"><div class="service-num">02</div><div class="service-icon">🖥️</div><h3>Manutenção de Desktops</h3><p>Montagem, upgrade e manutenção preventiva e corretiva de computadores desktop com peças de qualidade.</p></div>
+    <div class="service-card reveal"><div class="service-num">03</div><div class="service-icon">⚙️</div><h3>Formatação e Software</h3><p>Instalação de sistemas operacionais, drivers, pacotes Office, antivírus e otimização completa do sistema.</p></div>
+    <div class="service-card reveal"><div class="service-num">04</div><div class="service-icon">🌐</div><h3>Redes e Infraestrutura</h3><p>Configuração de redes cabeadas e Wi-Fi, servidores, roteadores e soluções completas de infraestrutura de TI.</p></div>
+    <div class="service-card reveal"><div class="service-num">05</div><div class="service-icon">💾</div><h3>Recuperação de Dados</h3><p>Recuperação profissional de dados de HDs, SSDs, pendrives e cartões de memória com tecnologia avançada.</p></div>
+    <div class="service-card reveal"><div class="service-num">06</div><div class="service-icon">🛡️</div><h3>Segurança Digital</h3><p>Remoção de vírus, malware e ransomware. Instalação de soluções de segurança e backup em nuvem.</p></div>
+  </div>
+</section>
+
+<section class="brands-section" id="marcas">
+  <div class="section-header reveal"><div class="section-tag">// PARCEIROS E MARCAS</div><h2 class="section-title">Trabalhamos com as <span class="highlight">Melhores Marcas</span></h2><div class="section-line"></div></div>
+  <div class="brands-grid" id="brandsGrid"></div>
+</section>
+
+<section id="sobre">
+  <div class="about-grid">
+    <div class="about-img reveal"><img src="https://image.qwenlm.ai/public_source/bfa7688a-30ab-4bd5-8b1f-7706d1615e27/1c89712e6-03a5-410f-b47d-0a77d3bb4532.png" alt="Técnico especializado"></div>
+    <div class="about-content reveal">
+      <div class="section-tag">// SOBRE NÓS</div>
+      <h2>Especialistas em <span class="highlight">Soluções Tecnológicas</span></h2>
+      <p>A <strong style="color: var(--cyan);">A.C&C Solutions</strong> é uma empresa especializada em assistência técnica em informática, oferecendo serviços de alta qualidade para pessoas físicas e jurídicas.</p>
+      <p>Com mais de 12 anos de experiência no mercado, nossa equipe de técnicos certificados está preparada para resolver qualquer problema tecnológico com agilidade e eficiência.</p>
+      <ul class="about-features">
+        <li><span class="check">✓</span> Técnicos certificados e especializados</li>
+        <li><span class="check">✓</span> Peças originais e com garantia</li>
+        <li><span class="check">✓</span> Atendimento rápido e personalizado</li>
+        <li><span class="check">✓</span> Orçamento sem compromisso</li>
+        <li><span class="check">✓</span> Suporte remoto e presencial</li>
+        <li><span class="check">✓</span> Garantia em todos os serviços</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background: linear-gradient(180deg, var(--dark-bg), var(--dark-card));">
+  <div class="section-header reveal"><div class="section-tag">// COMO TRABALHAMOS</div><h2 class="section-title">Nosso <span class="highlight">Processo</span></h2><div class="section-line"></div></div>
+  <div class="process-grid">
+    <div class="process-card reveal"><div class="process-num">01</div><h3>Diagnóstico</h3><p>Análise completa do equipamento para identificar o problema com precisão.</p></div>
+    <div class="process-card reveal"><div class="process-num">02</div><h3>Orçamento</h3><p>Proposta detalhada com valores transparentes e sem surpresas.</p></div>
+    <div class="process-card reveal"><div class="process-num">03</div><h3>Reparo</h3><p>Execução do serviço com peças de qualidade e mão de obra especializada.</p></div>
+    <div class="process-card reveal"><div class="process-num">04</div><h3>Entrega</h3><p>Testes finais rigorosos e entrega com garantia do serviço realizado.</p></div>
+  </div>
+</section>
+
+<section class="contact-section" id="contato">
+  <div class="section-header reveal"><div class="section-tag">// FALE CONOSCO</div><h2 class="section-title">Entre em <span class="highlight">Contato</span></h2><div class="section-line"></div></div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Informações de Contato</h3>
+      <p>Estamos prontos para atender você. Entre em contato e solicite seu orçamento sem compromisso.</p>
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><strong>Endereço</strong><span>Rua Frederico Machado, 752 - São Benedito</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🏙️</div><div class="contact-item-text"><strong>Cidade</strong><span>Pindamonhangaba - SP | CEP 12410-040</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><strong>Telefone / WhatsApp</strong><a href="https://wa.me/5512991323749" target="_blank">(12) 99132-3749</a></div></div>
+      <div class="contact-item"><div class="contact-item-icon">✉️</div><div class="contact-item-text"><strong>E-mail</strong><span>contato@accsolutions.com.br</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><strong>Horário</strong><span>Seg-Sex: 8h às 18h | Sáb: 8h às 12h</span></div></div>
+    </div>
+    <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-group"><label>Nome Completo</label><input type="text" id="formName" required placeholder="Seu nome"></div>
+      <div class="form-group"><label>E-mail</label><input type="email" id="formEmail" required placeholder="seu@email.com"></div>
+      <div class="form-group"><label>Telefone</label><input type="tel" id="formPhone" placeholder="(00) 00000-0000"></div>
+      <div class="form-group"><label>Serviço</label><select id="formService" required><option value="">Selecione o serviço</option><option>Reparo de Notebook</option><option>Manutenção de Desktop</option><option>Formatação</option><option>Redes e Infraestrutura</option><option>Recuperação de Dados</option><option>Outros</option></select></div>
+      <div class="form-group"><label>Mensagem</label><textarea id="formMessage" required placeholder="Descreva seu problema..."></textarea></div>
+      <button type="submit" class="form-submit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <svg role="img" aria-label="A.C&C Solutions"><use href="#acc-logo"/></svg>
+      </div>
+      <p>Soluções completas em assistência técnica em informática. Qualidade, agilidade e confiança para o seu equipamento.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <a href="#servicos">Reparo de Notebooks</a><a href="#servicos">Manutenção Desktop</a><a href="#servicos">Formatação</a><a href="#servicos">Redes</a><a href="#servicos">Recuperação de Dados</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#sobre">Sobre Nós</a><a href="#marcas">Marcas</a><a href="#contato">Contato</a><a href="#">Trabalhe Conosco</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>📍 Rua Frederico Machado, 752</p><p>🏙️ São Benedito - Pindamonhangaba/SP</p><p>📞 (12) 99132-3749</p><p>✉️ contato@accsolutions.com.br</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 <span class="brand">A.C&C Solutions</span>. Todos os direitos reservados. | Rua Frederico Machado, 752 - São Benedito, Pindamonhangaba - SP, CEP 12410-040</p></div>
+</footer>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
